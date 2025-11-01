@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <title>Twitter Sidebar</title>  
+    <style>
+        body {
+            font-family: 'Inter', Helvetica;
+            background: black;
+            height: 100%;
+            margin: 0;
+        }
+        button {
+            background-color: #1da0f2;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            color: black;
+            font-weight: bold;
+            width: 200px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+        button:hover {
+            background-color: #1b95e0;
+        }
+        h1 {
+            color: #1b95e0;
+            margin-top: 35px;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            font-family: 'Inter', 'SF Pro', sans-serif;
+        }
+        h3 {
+            font-weight: 500;
+            margin-left: 60px;
+        }
+        .layout {
+            display: flex;
+            flex-direction: column;
+            margin-left: 14px;
+            width: 250px;
+        }
+        .layout__right-sidebar {
+            background-color: black;
+            border: 1px solid #2F3336;
+            position: fixed;
+            width: 355px;
+            right: 0;
+            margin-right: 60px;
+            margin-top: -30px;
+            border-radius: 20px;
+            padding-top: 15px;
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        .layout__main {
+            align-items: center;
+            justify-content: center;
+            vertical-align: center;
+            display: flex;
+            border: 1px solid #2F3336;
+            width: 680px;
+            text-align: left;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            padding-left: 5px;
+            padding-right: 5px;
+
+        }
+        .brand {
+            height: 55px;
+            width: 55px;
+            filter: invert(46%) sepia(99%) saturate(1449%) hue-rotate(176deg) brightness(100%) contrast(91%);
+            position: fixed;
+            display: flex;
+            padding: 7px;
+            cursor: pointer;
+            overflow: visible;
+            margin-left: 184px;
+            margin-top: -17px;
+            border-radius: 50px;
+            box-sizing: border-box;
+            padding: 10px;
+            transition: background-color, color 0.2s ease-in-out;
+        }
+
+        .brand:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transition: 0.3s ease-in-out;
+        }
+
+        .sidebar-menu {
+            position: fixed;
+            margin-left: 188px;
+            color: white;
+        }
+        .sidebar-menu__item-wrapper{
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .hover-area{
+            height: 100%;
+            cursor: pointer;
+            padding: 20px;
+            margin-left: -10px;
+            flex-grow: 1;
+        }
+        .sidebar-menu__item-wrapper:hover .sidebar-menu__item, .sidebar-menu__item-icon {
+            background: rgba(29, 161, 242, 0.1);
+            color: #1b95e0;
+            transition: 0.2 ease-in-out;
+        }
+        .sidebar-menu__item-wrapper:hover .sidebar-menu__item-icon {
+            filter: invert(67%) sepia(60%) saturate(4956%) hue-rotate(176deg) brightness(95%) contrast(99%);
+            background: none;
+            transition: 0.2s ease-in-out;
+        }
+        .sidebar-menu__item {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 50px;
+            background: none;
+            color: white; 
+            width: auto;
+            padding-right: 25px; 
+            margin-bottom: 1px;
+            transition: background-color, color 0.2s ease-in-out;
+        }
+        .sidebar-menu__item:hover {
+            background: rgba(29, 161, 242, 0.1);
+            color: #1da0f2;
+            cursor: pointer;
+            transition: 0.2s ease-in-out;
+        }
+        .sidebar-menu__item--active {
+            color: #1da0f2;
+        }
+        .sidebar-menu__item-icon {
+            height: 26px;
+            margin-right: 20px;
+            fill: white;
+            filter: invert(100%) sepia(100%) saturate(0%) hue-rotate(176deg) brightness(100%) contrast(100%);
+            transition: fill, filter 0.2s ease-in-out;
+        }
+        .sidebar-menu__item--active .sidebar-menu__item-icon {
+            filter: invert(67%) sepia(60%) saturate(4956%) hue-rotate(176deg) brightness(95%) contrast(99%);
+        }
+        .sidebar-menu__item:hover .sidebar-menu__item-icon {
+            filter: invert(67%) sepia(60%) saturate(4956%) hue-rotate(176deg) brightness(95%) contrast(99%);
+        }
+        .facebook {
+            color: white;
+            display: inline-block;
+        }
+        .outline {
+            color: rgb(0, 110, 255);
+            margin-left: 17px;
+            margin-bottom: -42px;
+            display: inline-block;
+        }
+        .svg-container {
+            cursor: pointer;
+        }
+        .svg-icons__selected {
+            color: rgb(0, 110, 255);
+            fill: currentColor;
+            transition: all ease-in-out;
+        }
+        .svg-icons {
+            color: rgb(75, 75, 75);
+            fill: currentColor;
+            transition: all ease-in-out;
+        }
+        .svg-container{
+            display:inline-flex;
+            gap: 7px;
+        }
+
+        .svg-button {
+            border: none;
+            background-color: transparent;
+            border-radius: 10px;
+            height: 50px;
+            width: 130px;
+            margin-top: -6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .svg-button.active {
+            background-color: whitesmoke;
+        }
+
+        .svg-button:hover {
+            background-color: whitesmoke;
+        }
+        .tweet__small {
+            width: 90px;
+            height: 45px;
+            float: right;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 0px;
+            margin-top: 9px;
+            color: black;
+            margin-right: 19px;
+        }
+        .svg-icon {
+            transition: transform 0.3s ease, fill 0.3s ease;
+        }
+        li:hover .svg-icon {
+            transform: scale(1.2);
+      }
+    </style>
+<!--
+<header>
+    <svg viewBox="0 0 36 36" class="outline" fill="currentColor" height="40" width="40" style="--color: var(--fb-logo);"><path d="M20.181 35.87C29.094 34.791 36 27.202 36 18c0-9.941-8.059-18-18-18S0 8.059 0 18c0 8.442 5.811 15.526 13.652 17.471L14 34h5.5l.681 1.87Z"></path><path class="xe3v8dz" d="M13.651 35.471v-11.97H9.936V18h3.715v-2.37c0-6.127 2.772-8.964 8.784-8.964 1.138 0 3.103.223 3.91.446v4.983c-.425-.043-1.167-.065-2.081-.065-2.952 0-4.09 1.116-4.09 4.025V18h5.883l-1.008 5.5h-4.867v12.37a18.183 18.183 0 0 1-6.53-.399Z"></path>
+    <path d="M20.181 35.87C29.094 34.791 36 27.202 36 18c0-9.941-8.059-18-18-18S0 8.059 0 18c0 8.442 5.811 15.526 13.652 17.471L14 34h5.5l.681 1.87Z"></path>
+    <path class="facebook" d="M13.651 35.471v-11.97H9.936V18h3.715v-2.37c0-6.127 2.772-8.964 8.784-8.964 1.138 0 3.103.223 3.91.446v4.983c-.425-.043-1.167-.065-2.081-.065-2.952 0-4.09 1.116-4.09 4.025V18h5.883l-1.008 5.5h-4.867v12.37a18.183 18.183 0 0 1-6.53-.399Z"></path>
+    </svg>
+
+    <center>
+    <div class="svg-container">
+
+        <a class="svg-button" href="twitter.html">
+        <svg viewBox="0 0 28 28" class="svg-icons__selected" fill="currentColor" height="28" width="28" style="--color: var(--primary-button-background);">
+                <path d="M25.825 12.29C25.824 12.289 25.823 12.288 25.821 12.286L15.027 2.937C14.752 2.675 14.392 2.527 13.989 2.521 13.608 2.527 13.248 2.675 13.001 2.912L2.175 12.29C1.756 12.658 1.629 13.245 1.868 13.759 2.079 14.215 2.567 14.479 3.069 14.479L5 14.479 5 23.729C5 24.695 5.784 25.479 6.75 25.479L11 25.479C11.552 25.479 12 25.031 12 24.479L12 18.309C12 18.126 12.148 17.979 12.33 17.979L15.67 17.979C15.852 17.979 16 18.126 16 18.309L16 24.479C16 25.031 16.448 25.479 17 25.479L21.25 25.479C22.217 25.479 23 24.695 23 23.729L23 14.479 24.931 14.479C25.433 14.479 25.921 14.215 26.132 13.759 26.371 13.245 26.244 12.658 25.825 12.29"></path>    
+            </svg>
+        </a>
+
+        <a class="svg-button" href="facebook2test.html">
+            <svg viewBox="0 0 28 28" class="svg-icons" fill="currentColor" height="28" width="28" style="--color: var(--secondary-icon);">
+                <path d="M10.5 4.5c-2.272 0-2.75 1.768-2.75 3.25C7.75 9.542 8.983 11 10.5 11s2.75-1.458 2.75-3.25c0-1.482-.478-3.25-2.75-3.25zm0 8c-2.344 0-4.25-2.131-4.25-4.75C6.25 4.776 7.839 3 10.5 3s4.25 1.776 4.25 4.75c0 2.619-1.906 4.75-4.25 4.75zm9.5-6c-1.41 0-2.125.841-2.125 2.5 0 1.378.953 2.5 2.125 2.5 1.172 0 2.125-1.122 2.125-2.5 0-1.659-.715-2.5-2.125-2.5zm0 6.5c-1.999 0-3.625-1.794-3.625-4 0-2.467 1.389-4 3.625-4 2.236 0 3.625 1.533 3.625 4 0 2.206-1.626 4-3.625 4zm4.622 8a.887.887 0 00.878-.894c0-2.54-2.043-4.606-4.555-4.606h-1.86c-.643 0-1.265.148-1.844.413a6.226 6.226 0 011.76 4.336V21h5.621zm-7.122.562v-1.313a4.755 4.755 0 00-4.749-4.749H8.25A4.755 4.755 0 003.5 20.249v1.313c0 .518.421.938.937.938h12.125c.517 0 .938-.42.938-.938zM20.945 14C24.285 14 27 16.739 27 20.106a2.388 2.388 0 01-2.378 2.394h-5.81a2.44 2.44 0 01-2.25 1.5H4.437A2.44 2.44 0 012 21.562v-1.313A6.256 6.256 0 018.25 14h4.501a6.2 6.2 0 013.218.902A5.932 5.932 0 0119.084 14h1.861z"></path>
+            </svg>
+        </a>
+
+        <a class="svg-button" href="twitter3.html">
+            <svg viewBox="0 0 28 28" class="svg-icons" fill="currentColor" height="28" width="28" style="--color: var(--secondary-icon);">
+                <path d="M8.75 25.25C8.336 25.25 8 24.914 8 24.5 8 24.086 8.336 23.75 8.75 23.75L19.25 23.75C19.664 23.75 20 24.086 20 24.5 20 24.914 19.664 25.25 19.25 25.25L8.75 25.25ZM17.163 12.846 12.055 15.923C11.591 16.202 11 15.869 11 15.327L11 9.172C11 8.631 11.591 8.297 12.055 8.576L17.163 11.654C17.612 11.924 17.612 12.575 17.163 12.846ZM21.75 20.25C22.992 20.25 24 19.242 24 18L24 6.5C24 5.258 22.992 4.25 21.75 4.25L6.25 4.25C5.008 4.25 4 5.258 4 6.5L4 18C4 19.242 5.008 20.25 6.25 20.25L21.75 20.25ZM21.75 21.75 6.25 21.75C4.179 21.75 2.5 20.071 2.5 18L2.5 6.5C2.5 4.429 4.179 2.75 6.25 2.75L21.75 2.75C23.821 2.75 25.5 4.429 25.5 6.5L25.5 18C25.5 20.071 23.821 21.75 21.75 21.75Z"></path>
+            </svg>
+        </a>
+
+        <a class="svg-button" href="twitter4.html">
+            <svg viewBox="0 0 28 28" class="svg-icons" fill="currentColor" height="28" width="28" style="--color: var(--secondary-icon);">
+                <path d="M17.5 23.75 21.75 23.75C22.164 23.75 22.5 23.414 22.5 23L22.5 14 22.531 14C22.364 13.917 22.206 13.815 22.061 13.694L21.66 13.359C21.567 13.283 21.433 13.283 21.34 13.36L21.176 13.497C20.591 13.983 19.855 14.25 19.095 14.25L18.869 14.25C18.114 14.25 17.382 13.987 16.8 13.506L16.616 13.354C16.523 13.278 16.39 13.278 16.298 13.354L16.113 13.507C15.53 13.987 14.798 14.25 14.044 14.25L13.907 14.25C13.162 14.25 12.439 13.994 11.861 13.525L11.645 13.35C11.552 13.275 11.419 13.276 11.328 13.352L11.155 13.497C10.57 13.984 9.834 14.25 9.074 14.25L8.896 14.25C8.143 14.25 7.414 13.989 6.832 13.511L6.638 13.351C6.545 13.275 6.413 13.275 6.32 13.351L5.849 13.739C5.726 13.84 5.592 13.928 5.452 14L5.5 14 5.5 23C5.5 23.414 5.836 23.75 6.25 23.75L10.5 23.75 10.5 17.5C10.5 16.81 11.06 16.25 11.75 16.25L16.25 16.25C16.94 16.25 17.5 16.81 17.5 17.5L17.5 23.75ZM3.673 8.75 24.327 8.75C24.3 8.66 24.271 8.571 24.238 8.483L23.087 5.355C22.823 4.688 22.178 4.25 21.461 4.25L6.54 4.25C5.822 4.25 5.177 4.688 4.919 5.338L3.762 8.483C3.729 8.571 3.7 8.66 3.673 8.75ZM24.5 10.25 3.5 10.25 3.5 12C3.5 12.414 3.836 12.75 4.25 12.75L4.421 12.75C4.595 12.75 4.763 12.69 4.897 12.58L5.368 12.193C6.013 11.662 6.945 11.662 7.59 12.193L7.784 12.352C8.097 12.609 8.49 12.75 8.896 12.75L9.074 12.75C9.483 12.75 9.88 12.607 10.194 12.345L10.368 12.2C11.01 11.665 11.941 11.659 12.589 12.185L12.805 12.359C13.117 12.612 13.506 12.75 13.907 12.75L14.044 12.75C14.45 12.75 14.844 12.608 15.158 12.35L15.343 12.197C15.989 11.663 16.924 11.663 17.571 12.197L17.755 12.35C18.068 12.608 18.462 12.75 18.869 12.75L19.095 12.75C19.504 12.75 19.901 12.606 20.216 12.344L20.38 12.208C21.028 11.666 21.972 11.666 22.62 12.207L23.022 12.542C23.183 12.676 23.387 12.75 23.598 12.75 24.097 12.75 24.5 12.347 24.5 11.85L24.5 10.25ZM24 14.217 24 23C24 24.243 22.993 25.25 21.75 25.25L6.25 25.25C5.007 25.25 4 24.243 4 23L4 14.236C2.875 14.112 2 13.158 2 12L2 9.951C2 9.272 2.12 8.6 2.354 7.964L3.518 4.802C4.01 3.563 5.207 2.75 6.54 2.75L21.461 2.75C22.793 2.75 23.99 3.563 24.488 4.819L25.646 7.964C25.88 8.6 26 9.272 26 9.951L26 11.85C26 13.039 25.135 14.026 24 14.217ZM16 23.75 16 17.75 12 17.75 12 23.75 16 23.75Z"></path>
+            </svg>
+        </a>
+
+        <a class="svg-button" href="twitter5.html">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" class="svg-icons" style="--color: var(--secondary-icon);"><g fill-rule="evenodd" transform="translate(-444 -204)"><g><path fill-rule="nonzero" d="M98.5 5.75v4a.75.75 0 1 0 1.5 0v-4a.75.75 0 1 0-1.5 0z" transform="translate(351.5 208.5)"></path>
+                <path fill-rule="nonzero" d="M97.25 8.5h4a.75.75 0 1 0 0-1.5h-4a.75.75 0 1 0 0 1.5z" transform="translate(351.5 208.5)"></path><path fill-rule="nonzero" d="M109.5 14.5h-10a7 7 0 0 1 0-14h10a7 7 0 0 1 0 14zm0-1.5a5.5 5.5 0 0 0 0-11h-10a5.5 5.5 0 0 0 0 11h10z" transform="translate(351.5 208.5)"></path><path d="M109 9.25a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0m3-3a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0" transform="translate(351.5 208.5)"></path></g></g>
+            </svg>
+        </a>
+
+    </div>
+</center>
+-->
+</header>
+</head>
+
+    <div class="layout">
+    
+        <div class="layout__left-sidebar">
+
+            <br>
+            <img src="./twitter.svg" viewbox="0 0 24 24" class="brand" />
+            <br><br>
+
+            <!--Logo-->
+
+            <div class="sidebar-menu">
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item sidebar-menu__item--active" id="home">
+                        <img src="home.svg" class="sidebar-menu__item-icon" />
+                        <span>Home</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item" id="explore">
+                        <img src="explore.svg" class="sidebar-menu__item-icon" />
+                        <span>Explore</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item" id="notifications">
+                        <img src="notifications.svg" class="sidebar-menu__item-icon" />
+                        <span>Notifications</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item" id="messages">
+                        <img src="messages.svg" class="sidebar-menu__item-icon" />
+                        <span>Messages</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item" id="profile">
+                        <img src="profile.svg" class="sidebar-menu__item-icon" />
+                        <span>Profile</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+                <div class="sidebar-menu__item-wrapper">
+                    <button class="sidebar-menu__item" id="more">
+                        <img src="more.svg" class="sidebar-menu__item-icon" />
+                        <span>More</span>
+                    </button>
+                    <div class="hover-area"></div>
+                </div>
+
+
+                <br>
+                <button>Tweet</button>
+                <br><br>
+                <!--<a class="light__mode" href="twitter.html">
+                    Light mode&nbsp;
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="sun-icon">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                    </svg>
+                </a>-->
+                <div class="profile__before">
+                    <div class="profile__hover">
+                    <img src="facebook.png" width="45" class="metallics__A7" />
+                    <div class="bottom__name">
+                        <p class="name1">Facebook (Meta)</p>
+                        <p class="name__time1">@facebook</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <style>
+        .profile__hover {
+            padding-top: 7px;
+            padding-bottom: 9px;
+            padding-left: 7px;
+            padding-right: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .profile__hover:hover {
+            background-color: #080808;
+            transition: 0.3s ease;
+        }
+        .bottom__name {
+            display: inline-block;
+            margin-left: 20px;
+        }
+        .name1 {
+            font-weight: bold;
+        }
+        .name__time1 {
+            color: gray;
+            margin-left: -14px;
+        }
+        .light__mode {
+            background-color: black;
+            color: white;
+            border: 1px solid #2F3336;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            padding-left: 45px;
+            padding-right: 44px;
+            border-radius: 50px;
+            font-weight: bold;
+            width: 200px;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        .light__mode:hover {
+            background-color: white;
+            color: black;
+            transition: 0.3s ease;
+            box-shadow: 0 0 10px white;
+            border: 1px solid white;
+        }
+        .sun-icon {
+            width: 20px;
+            margin-bottom: -5px;
+        }
+        .cog {
+            filter: invert(67%) sepia(60%) saturate(4956%) hue-rotate(176deg) brightness(95%) contrast(99%);
+            width: 28px;
+            float: right;
+            margin-top: -27px;
+            margin-right: 8px;
+        }
+        .sparkles {
+            filter: invert(67%) sepia(60%) saturate(4956%) hue-rotate(176deg) brightness(95%) contrast(99%);
+            width: 35px;
+            float: right;
+            margin-top: -4px;
+        }
+        .header__buttons{
+            width: 291.5px;
+            height: 59px;
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 0px;
+            color: white;
+            transition: background-color 0.2s ease-in-out;
+            line-height: 30px;
+        }
+        .header__buttons:hover{
+            transition: 0.2s ease;
+            background-color: #55555533;
+            backdrop-filter: blur(10px);
+        }
+        .header__buttons__notSelected{
+            width: 291.5px;
+            margin-left: -4px;
+            height: 58px;
+            background-color: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 0px;
+            color: rgb(114, 114, 123);
+            font-weight: 100;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .header__buttons__notSelected:hover{
+            transition: 0.2s ease;
+            background-color: #55555533;
+            backdrop-filter: blur(10px);
+        }
+        .underline__head{
+            width: 60px;
+            padding: 2px;
+            border-radius: 50px;
+            background-color:#1da0f2;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            margin-top: 10px;
+        }
+    </style>
+
+    <div class="layout__right-sidebar">
+        <h2 class="boldy">Trends for you</h2>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="cog">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+        </svg>          
+        <hr class="hr1">
+        <div class="trending">
+            Trending in Croatia
+            <p class="more__svg1">
+                •••
+            </p>
+            <br><br>
+                <h2 class="boldy__arabic">ماب _ ولال#</h2>
+            <br>
+            185K Tweets
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Sports<p class="dot">•</p>Trending
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">#Paris Olympics 2024</h2>
+            <br>
+            <p class="tweetss">943M tweets</p>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Politics<p class="dot">•</p>Trending
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">Donald Trump</h2>
+            <br>
+            <p class="tweetss">Trending with <label class="blue">r/united_states</label></p>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Sports<p class="dot">•</p>Trending
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">UEFA Euro 2024</h2>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Trending in Croatia
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">Hajduk Split</h2>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Football<p class="dot">•</p>Trending
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">Real Madrid</h2>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending">
+            Politics<p class="dot">•</p>Trending
+            <p class="more__svg1">
+                •••
+            </p>
+            <br>
+            <h2 class="boldy1">America</h2>
+            <br>
+            <p class="tweetss">1.74M tweets</p>
+            <hr class="hr1">
+        </div>
+
+        <div class="trending1">
+            <div class="blue2">Show more</div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+    </div>
+<body>
+    <!--layout__main-->
+    <header>
+    <p class="home">
+        <button class="header__buttons">For you
+            <div class="underline__head"></div>
+        </button>
+        <button class="header__buttons__notSelected">Following</button>
+    </p>
+    </header>
+<center>
+    </div>
+    <div class="opinion">
+        <div class="post__type1">
+            <br>
+            <textarea type="text" placeholder="What's happening?" class="what"></textarea>
+            <img src="logo.png" class="monster" width="55px" />
+            <button class="tweet__small">Tweet</button>
+            <br><br><br>
+        </div>
+    </div>
+    </div>
+        <div class="opinion">
+            <!--NEW POST-->
+
+                <div class="post__type2">
+                    <div class="wide">
+                        <img src="black_hole.jpg" width="42px" class="metallics__A2" />
+                    </div>
+                    <div class="name__time">
+                    <p class="name"><b>HYPEX</b></p>
+                    <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                        <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                        </svg>
+                    <p class="post__time">@HYPEX </p><p class="dot"> • <p class="post__time"> Aug 22</p>
+                        <p class="more__svg">
+                            •••
+                        </p>
+                    </div>
+                    <p class="post__text">
+                        <label class="boldnew">FORTNITE OG: NEXUS WAR — EXPECTED JAN 2027</label>
+                        <br><br>
+                        [VIA <label class="links1">@SHiinaBR</label>]
+                        <br><br> <!--Need them for spacing between img and text-->
+                    </p>
+                        <img src="better quality.jpeg" width="500px" class="set__img1" />
+                    </p>
+                    <div class="social__buttons">
+                        <ul>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+        <div class="opinion">
+            <!--NEW POST-->
+    
+                <div class="post__type2">
+                    <div class="wide">
+                        <img src="flogo.webp" width="42px" class="metallics__A5" />
+                    </div>
+                    <div class="name__time">
+                    <p class="name"><b>Fortnite</b></p>
+                    <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                        <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                        </svg>
+                    <p class="post__time">@FN_BR </p><p class="dot"> • <p class="post__time"> 54m ago</p>
+                        <p class="more__svg2">
+                            •••
+                        </p>
+                    </div>
+                    <p class="post__text">
+                        <p class="post__text">
+                            The lab of the brilliant Tony <label class="boldnew">Stark</label> arrives! Discover new powers and continue the fight in <em>the</em> <label class="links1">#FortniteNexusWar</label>
+                            <br><br>
+                            Explore Iron Man's <label class="boldnew">Stark</label> industries on the island now.
+                            <br><br>
+                            Read more: <label class="links1">fn.gg/Starkindustries</label>
+                        </p>
+                        <br>
+                        <img src="st.jpg" width="500px" class="set__img1" />
+                    </p>
+                    <div class="social__buttons">
+                        <ul>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+
+            <div class="opinion">
+                <!--NEW POST-->
+        
+                    <div class="post__type2">
+                        <div class="wide">
+                            <img src="elon_musk.jpeg" width="42px" class="metallics__A2" />
+                        </div>
+                        <div class="name__time">
+                        <p class="name"><b>Elon Musk</b></p>
+                        <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                            <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                            </svg>
+                        <p class="post__time">@elonmusk </p><p class="dot"> • <p class="post__time"> 2mo ago</p>
+                        <p class="more__svg2">
+                            •••
+                        </p>
+                        <br>
+                        </div>
+                        <p class="post__text">
+                            We've launched an investigation on why the windows cracked. Turns out, we accidentally chipped the glass when we were hitting the doors with the sledgehammer.<br><br>
+                            We're working on the defect and we apologize for this fail. Commercial cybertrucks will ship with BULLETPROOF windows.
+                            <br>
+                        </p>
+                        <br>
+                        <img src="Tesla-Cybertruck-electric-pickup-window-glass-broken.jpg.webp" width="500px" class="set__img1" />
+                        <div class="social__buttons">
+                            <ul>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                            </ul>
+                    </div>
+                </div>  
+            </div>
+                <div class="opinion">
+                    <!--NEW POST-->
+            
+                        <div class="post__type2">
+                            <img src="beast.jpeg" width="42px" class="metallics__A2" />
+                            <div class="name__time">
+                            <p class="name"><b>Mr Beast</b></p>
+                            <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                                <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                                </svg>
+                            <p class="post__time">@mrbeast </p><p class="dot"> • <p class="post__time"> yesterday</p>
+                            <p class="more__svg2">
+                                •••
+                            </p>
+                            </div>
+                            <p class="post__text">
+                                Thank you all so much for helping us achieve this huge milestone. 300M subscribers is such a crazy amaount and I apreciate every single one of you guys. Thanks again for this huge acheivement.
+                                <br>
+                            </p>
+                            <br>
+                            <img src="300m.jpeg" width="500px" class="set__img1" />
+                            <div class="social__buttons">
+                            <ul>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="opinion">
+                    <!--NEW POST-->
+            
+                        <div class="post__type2">
+                            <div class="wide">
+                                <img src="Trump_PFP.jpg" width="42px" class="metallics__A2" />
+                            </div>
+                            <div class="name__time">
+                            <p class="name"><b>Donald J. Trump</b></p>
+                            <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                            <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                            </svg>
+                            <p class="post__time">@realdonaldtrump </p><p class="dot"> • <p class="post__time"> Feb 23</p>
+                            <p class="more__svg2">
+                                •••
+                            </p>
+                            </div>
+                            <p class="post__text">
+                                The Republican Party will use its best efforts to eliminate Daylight Saving Time, which has a small but strong constituency, but shouldn't! Daylight Saving Time is inconvenient, and very costly to our Nation.
+                                <br>
+                            </p>
+                            <br>
+                            <div class="social__buttons">
+                            <ul>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="opinion">
+                    <!--NEW POST-->
+            
+                        <div class="post__type2">
+                            <div class="wide">
+                                <img src="Trump_PFP.jpg" width="42px" class="metallics__A2" />
+                            </div>
+                            <div class="name__time">
+                            <p class="name"><b>Donald J. Trump</b></p>
+                            <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                            <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                            </svg>
+                            <p class="post__time">@realdonaldtrump </p><p class="dot"> • <p class="post__time"> Sep 10</p>
+                            <p class="more__svg2">
+                                •••
+                            </p>
+                            </div>
+                            <p class="post__text">
+                                My new Official Trump Meme is HERE! It's time to celebrate everything we stand for: WINNING! Join my very special Trump Community. GET YOUR <label class="links1">$TRUMP</label> NOW. Go to <label class="links1">gettrumpmemes.com</label> -- Have Fun!
+                                <br>
+                            </p>
+                            <br>
+                            <img src="Trump.jpeg" width="500px" class="set__img1" />
+                            <div class="social__buttons">
+                            <ul>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                                <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="opinion">
+                <!--NEW POST-->
+        
+                    <div class="post__type2">
+                        <div class="wide">
+                            <img src="logo.png" width="42px" class="metallics__A2" />
+                        </div>
+                        <div class="name__time">
+                        <p class="name"><b>Nikola Zoricic</b></p>
+                        <p class="post__time">@Nikola-Z </p><p class="dot"> • <p class="post__time"> Apr 8</p>
+                        <p class="more__svg2">
+                            •••
+                        </p>
+                        </div>
+                        <p class="post__text">
+                            Fortnite Bonus Styles used to be so much better...
+                            <br>
+                        </p>
+                        <br>
+                        <img src="Thor_hollow_foil.png" width="350px" class="set__img1" />
+                        <div class="social__buttons">
+                        <ul>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="opinion">
+                <!--NEW POST-->
+        
+                    <div class="post__type2">
+                        <div class="wide">
+                            <img src="Trump_PFP.jpg" width="42px" class="metallics__A2" />
+                        </div>
+                        <div class="name__time">
+                        <p class="name"><b>Donald J. Trump</b></p>
+                        <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#829aab" fill-rule="evenodd"></path>
+                        <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                        </svg>
+                        <p class="post__time">@realDonaldTrump </p><p class="dot"> • <p class="post__time"> Jun 1</p>
+                        <p class="more__svg2">
+                            •••
+                        </p>
+                        </div>
+                        <p class="post__text">
+                            I just worked at Mc Donalds for a day serving fresh french fries, the best french fries, and managed the kitchen to prove KAMALA WRONG! I've always wanted to work at Mc Donalds and it was great. I had a lot of fun and amasing moments - I even got a paycheck of $10!
+                            <br>
+                        </p>
+                        <br>
+                        <img src="trump_mcdonalds2.jpeg" width="500px" class="set__img1" />
+                        <div class="social__buttons">
+                        <ul>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="opinion">
+                <!--NEW POST-->
+        
+                    <div class="post__type2">
+                        <div class="wide">
+                            <img src="elon_musk.jpeg" width="42px" class="metallics__A2" />
+                        </div>
+                        <div class="name__time">
+                        <p class="name"><b>Elon Musk</b></p>
+                        <svg viewBox="0 0 22 22" aria-label="Verified account" role="img" class="verified" data-testid="icon-verified"><path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                        <path clip-rule="evenodd" d="M12.05 2.056c-.568-.608-1.532-.608-2.1 0l-1.393 1.49c-.284.303-.685.47-1.1.455L5.42 3.932c-.832-.028-1.514.654-1.486 1.486l.069 2.039c.014.415-.152.816-.456 1.1l-1.49 1.392c-.608.568-.608 1.533 0 2.101l1.49 1.393c.304.284.47.684.456 1.1l-.07 2.038c-.027.832.655 1.514 1.487 1.486l2.038-.069c.415-.014.816.152 1.1.455l1.392 1.49c.569.609 1.533.609 2.102 0l1.393-1.49c.283-.303.684-.47 1.099-.455l2.038.069c.832.028 1.515-.654 1.486-1.486L18 14.542c-.015-.415.152-.815.455-1.099l1.49-1.393c.608-.568.608-1.533 0-2.101l-1.49-1.393c-.303-.283-.47-.684-.455-1.1l.068-2.038c.029-.832-.654-1.514-1.486-1.486l-2.038.07c-.415.013-.816-.153-1.1-.456zm-5.817 9.367l3.429 3.428 5.683-6.206-1.347-1.247-4.4 4.795-2.072-2.072z" fill="#209BF0" fill-rule="evenodd"></path>
+                        </svg>
+                        <p class="post__time">@elonmusk </p><p class="dot"> • <p class="post__time"> Jun 1</p>
+                        <p class="more__svg2">
+                            •••
+                        </p>
+                        </div>
+                        <p class="post__text">
+                            Just went for a ride with Donald Trump in a Tesla!
+                            <br>
+                        </p>
+                        <br>
+                        <img src="car_drive.jpeg" width="400px" class="set__img1" />
+                        <div class="social__buttons">
+                        <ul>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 5C11 4.44772 11.4477 4 12 4C12.5523 4 13 4.44772 13 5V12.1578L16.2428 8.91501L17.657 10.3292L12.0001 15.9861L6.34326 10.3292L7.75748 8.91501L11 12.1575V5Z" fill="currentColor" /><path d="M4 14H6V18H18V14H20V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V14Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M14.8284 12L16.2426 13.4142L19.071 10.5858C20.6331 9.02365 20.6331 6.49099 19.071 4.9289C17.509 3.3668 14.9763 3.3668 13.4142 4.9289L10.5858 7.75732L12 9.17154L14.8284 6.34311C15.6095 5.56206 16.8758 5.56206 17.6568 6.34311C18.4379 7.12416 18.4379 8.39049 17.6568 9.17154L14.8284 12Z" fill="currentColor" /><path d="M12 14.8285L13.4142 16.2427L10.5858 19.0711C9.02372 20.6332 6.49106 20.6332 4.92896 19.0711C3.36686 17.509 3.36686 14.9764 4.92896 13.4143L7.75739 10.5858L9.1716 12L6.34317 14.8285C5.56212 15.6095 5.56212 16.8758 6.34317 17.6569C7.12422 18.4379 8.39055 18.4379 9.1716 17.6569L12 14.8285Z" fill="currentColor" /><path d="M14.8285 10.5857C15.219 10.1952 15.219 9.56199 14.8285 9.17147C14.4379 8.78094 13.8048 8.78094 13.4142 9.17147L9.1716 13.4141C8.78107 13.8046 8.78107 14.4378 9.1716 14.8283C9.56212 15.2188 10.1953 15.2188 10.5858 14.8283L14.8285 10.5857Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.0122 5.57169L10.9252 4.48469C8.77734 2.33681 5.29493 2.33681 3.14705 4.48469C0.999162 6.63258 0.999162 10.115 3.14705 12.2629L11.9859 21.1017L11.9877 21.0999L12.014 21.1262L20.8528 12.2874C23.0007 10.1395 23.0007 6.65711 20.8528 4.50923C18.705 2.36134 15.2226 2.36134 13.0747 4.50923L12.0122 5.57169ZM11.9877 18.2715L16.9239 13.3352L18.3747 11.9342L18.3762 11.9356L19.4386 10.8732C20.8055 9.50635 20.8055 7.29028 19.4386 5.92344C18.0718 4.55661 15.8557 4.55661 14.4889 5.92344L12.0133 8.39904L12.006 8.3918L12.005 8.39287L9.51101 5.89891C8.14417 4.53207 5.92809 4.53207 4.56126 5.89891C3.19442 7.26574 3.19442 9.48182 4.56126 10.8487L7.10068 13.3881L7.10248 13.3863L11.9877 18.2715Z" fill="currentColor"/></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path d="M6 8C6.74028 8 7.38663 7.5978 7.73244 7H14C15.1046 7 16 7.89543 16 9C16 10.1046 15.1046 11 14 11H10C7.79086 11 6 12.7909 6 15C6 17.2091 7.79086 19 10 19H16.2676C16.6134 19.5978 17.2597 20 18 20C19.1046 20 20 19.1046 20 18C20 16.8954 19.1046 16 18 16C17.2597 16 16.6134 16.4022 16.2676 17H10C8.89543 17 8 16.1046 8 15C8 13.8954 8.89543 13 10 13H14C16.2091 13 18 11.2091 18 9C18 6.79086 16.2091 5 14 5H7.73244C7.38663 4.4022 6.74028 4 6 4C4.89543 4 4 4.89543 4 6C4 7.10457 4.89543 8 6 8Z" fill="currentColor" /></svg></li>
+                            <li><svg width="24" height="24" viewBox="0 0 26 26" fill="none" class="svg-icon" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19 20H17.1717L12.7072 15.5354C12.3166 15.1449 11.6835 15.1449 11.2929 15.5354L6.82843 20L5 20V7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34314 19 7V20ZM17 7C17 6.44772 16.5523 6 16 6H8C7.44772 6 7 6.44772 7 7V17L9.87873 14.1212C11.0503 12.9497 12.9498 12.9497 14.1214 14.1212L17 16.9999V7Z" fill="currentColor" /></svg></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+            <div class="opinion1">
+                <br>
+                    <div class="gg-spinner"></div>
+                <br>
+            </div>
+    </div>
+    <style>
+.gg-spinner {
+ transform: scale(var(--ggs,1))
+}
+
+.gg-spinner,
+.gg-spinner::after,
+.gg-spinner::before {
+ box-sizing: border-box;
+ position: relative;
+ display: block;
+ width: 30px;
+ height: 30px;
+ color: #1da0f2;
+}
+
+.gg-spinner::after,
+.gg-spinner::before {
+ content: "";
+ position: absolute;
+ border-radius: 100px
+}
+
+.gg-spinner::before {
+ animation: spinner 1s
+ cubic-bezier(.6,0,.4,1) infinite;
+ border: 4px solid transparent;
+ border-top-color: currentColor
+}
+
+.gg-spinner::after {
+ border: 4px solid;
+ opacity: .2
+}
+
+@keyframes spinner {
+ 0% { transform: rotate(0deg) }
+ to { transform: rotate(359deg) }
+}
+    </style>
+    </center>
+    <script>
+
+        //Twitter
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuItems = document.querySelectorAll('.sidebar-menu__item');
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    document.querySelector('.sidebar-menu__item--active').classList.remove('sidebar-menu__item--active');
+                    this.classList.add('sidebar-menu__item--active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}   
+    @font-face {
+        font-family: 'SF Pro Rounded';
+            src: url('fonts/SFProRounded-Regular.woff2') format('woff2'),
+            url('fonts/SFProRounded-Regular.woff') format('woff'),
+            url('fonts/SFProRounded-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    header {
+        color: white;
+        width: 680px;
+        z-index: 1;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        display: flex;
+    }
+    .home {
+        font-weight: bolder;
+        font-family: 'Inter', helvetica, sans-serif;
+        text-align: left;
+        border: 1px solid #2F3336;
+        background-color: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        border-top: #2F3336;
+        position: fixed;
+        margin-top: -60px;
+        height: 60px;
+        z-index: 2;
+    }
+    .story {
+        padding: 15px;
+        border-radius: 7px;
+        box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.2);
+        border: 2px solid #2F3336;
+        font-family: 'Inter',sans-serif;
+        line-height: 1.4;
+    }
+    .story1 {
+        background-color: white;
+        width: 668px;
+        padding: 15px;
+        border-radius: 7px;
+        box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.2);
+        border: 2px solid rgb(235, 235, 235);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.4;
+        text-align: left;
+    }
+    .share {
+        font-size: 15px;
+        color: white;
+        margin-left: 60px;
+    }
+    .share1 {
+        font-size: 16px;
+        font-weight: 300;
+        font-family: 'Inter', sans-serif;
+    }
+    .add {
+        color: rgb(0, 110, 255);
+        font-size: 24px;
+        margin-bottom: -44px;
+        font-family: 'SF Pro Rounded', sans-serif;
+        background-color: #e5f3ff;
+        align-items: center;
+        justify-content: center;
+        vertical-align: center;
+        text-align: center;
+        display: flex;
+        border-radius: 50px;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+    }
+    .opinion {
+        border: 1px solid #2F3336;
+        border-top: transparent;
+        width: 585px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        cursor: pointer;
+    }
+    .opinion:hover {
+        background-color: #080808;
+        transition: 0.3s ease;
+    }
+    .opinion1 {
+        border-top: 1px solid #2F3336;
+        border-bottom: 1px solid transparent;
+        border-left: 1px solid #2F3336;
+        border-right: 1px solid #2F3336;
+        border-top: transparent;
+        width: 585px;
+    }
+    .opinion1:hover {
+        background-color: #080808;
+        transition: 0.3s ease;
+    }
+    .mic {
+        display: flex;
+        margin: 0 auto;
+    }
+    .survey {
+        background-color: #e5f3ff;
+        border: 1px solid #e5f3ff;
+        color:rgb(0, 110, 255);
+        padding: 10px;
+        font-weight: 500;
+        width: 634px;
+        border-radius: 7px;
+        margin-top: 10px;
+    }
+    .survey:hover {
+        background-color: #d1dde9;
+        border: 1px solid #d1dde9;
+    }
+    .post__type1 {
+        background-color: transparent;
+        width: 585px;
+        height: auto;
+        padding-right: 12px;
+        margin-left: 13px;
+        font-size: 15px;
+        border-radius: 7px;
+        /*box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.2);*/
+        font-family: 'Inter', sans-serif;
+        text-align: left;
+    }
+    .post__type2 {
+        background-color: transparent;
+        width: 585px;
+        height: auto;
+        padding-right: 12px;
+        font-size: 15px;
+        border-radius: 7px;
+        /*box-shadow: 0 5px 5px -5px rgba(0, 0, 0, 0.2);*/
+        font-family: 'Inter', sans-serif;
+        text-align: left;
+    }
+    .metallics__A1 {
+        border-radius: 3px;
+        margin-top: 2px;
+        margin-left: 13px;
+    }
+    .metallics__A2 {
+        border-radius: 50px;
+        margin-top: 2px;
+        margin-left: 13px;
+    }
+    .metallics__A5 {
+        border-radius: 50px;
+        margin-top: 2px;
+        background-color: white;
+        margin-left: 13px;
+    }
+    .metallics__A7 {
+        border-radius: 50px;
+        margin-bottom: -6px;
+        margin-left: 13px;
+    }
+    .profile {
+        padding: 10px;
+        word-wrap: break-word; /* Ensures long words break */
+    }
+    .profile__before {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        margin-top: auto;
+        height: calc(100vh - 100px); /* Adjust 100px to the space above the container */
+        margin-top: -355px; /* Adjust as needed */
+        margin-left: -15px;
+    }
+    .post__text {
+        font-size: 15px;
+        font-family: 'Inter', Helvetica;
+        font-weight: 300;
+        color: white;
+        margin-top: -2px;
+        transform: translateX(11.2%);
+        width: 500px;
+        padding-left: 8px;
+    }
+    .post__time {
+        display: inline-block;
+        color: gray;
+    }
+    .name__time {
+        margin-top: -52px;
+        display: flexbox;
+        margin-left: 64px;
+        color: white;
+        font-family: 'Inter', sans-serif;
+    }
+    .social__buttons {
+        display: flex;
+        margin: 0;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    hr.hr__custom {
+        border: none;
+        background-color: #2F3336;
+        height: 1.5px;
+        margin-top: 10px;
+    }
+    .set__img {
+        margin-left: -16px;
+        margin-bottom: 20px;
+        border-top: 1px solid rgb(219, 219, 0);
+        border-bottom: 1px solid rgb(219, 219, 0);
+        border-left: 1px solid rgb(220, 220, 220);
+        border-right: 1px solid rgb(220, 220, 220);
+    }
+    .set__img1 {
+        margin-left: 66px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+    }
+    .set__img2 {
+        margin-left: 66px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+    }
+    .set__img3 {
+        margin-left: -15px;
+        margin-bottom: 20px;
+    }
+    .set__img5 {
+        position: absolute;
+        left: 42%;
+        margin-top: 220px;
+    }
+    .comments__shares {
+        float: right;
+        font-size: 17px;
+        color: white;
+        font-weight: 300;
+        display: inline-block;
+    }
+    .more__svg {
+        float: right;
+        padding: 5px;
+        border-radius: 50px;
+        cursor: pointer;
+        color: gray;
+        font-weight: 100;
+        letter-spacing: -3px;
+        margin-top: -2px;
+    }
+    .more__svg:hover {
+        color: #3299cc;
+        cursor: pointer;
+    }
+    .more__svg1 {
+        float: right;
+        padding: 5px;
+        margin-top: -2px;
+        border-radius: 50px;
+        cursor: pointer;
+        color: gray;
+        font-weight: 100;
+        letter-spacing: -3px;
+    }
+    .more__svg1:hover {
+        color: #3299cc;
+        cursor: pointer;
+    }
+    .more__svg2 {
+        float: right;
+        padding: 5px;
+        margin-top: -1px;
+        border-radius: 50px;
+        cursor: pointer;
+        color: gray;
+        font-weight: 100;
+        letter-spacing: -3px;
+    }
+    .more__svg2:hover {
+        color: #3299cc;
+        cursor: pointer;
+    }
+    .shopify {
+        color: red;
+    }
+    ul {
+        list-style: none;
+        text-align: left;
+        display: flex;
+        color: gray;
+        margin-left: 57px;
+    }
+    li {
+        margin: 0 48px;
+        cursor: pointer;
+
+    }
+    .what {
+        background-color: transparent;
+        box-sizing: border-box;
+        font-size: 18px;
+        margin-top: 0px;
+        width: 400px;
+        height: 100px;
+        border: none;
+        outline: none;
+        font-family: 'Inter', helvetica;
+        margin-left: 70px;
+        padding-bottom: 70px;
+        color: white;
+        resize: none;
+    }
+    .what::placeholder {
+        margin-top: -40px;
+        color: white;
+        padding-top: -70px;
+    }
+    .monster {
+        display: flex;
+        margin-top: -122px;
+        border-radius: 50px;
+    }
+    .links {
+        color: rgb(50, 139, 255);
+        cursor: pointer;
+    }
+    .links:hover {
+        text-decoration: underline;
+        color: #1b95e0;
+    }
+    .links1 {
+        color: #1b95e0;
+        cursor: pointer;
+        font-weight: 400;
+    }
+    .links1:hover {
+        text-decoration: underline;
+    }
+    .name {
+        display: inline-block;
+    }
+    .name:hover{
+        text-decoration: underline;
+    }
+    .name1 {
+        display: inline-block;
+        margin-left: -12px;
+    }
+    .name:hover + .following{
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    .views {
+        font-size: 17px;
+        color: gray;
+        font-weight: 300;
+        display: inline-block;
+    }
+    .space {
+        font-size: 8px;
+        color: white;
+    }
+    .free {
+        font-size: 24px;
+        transform: translateX(11.5%);
+        width: 575px;
+        margin-left: -10px;
+        color: white;
+    }
+    .flags {
+        display: inline-block;
+        margin-top: 10px;
+    }
+    hr.hr1 {
+        background-color: #2F3336;
+        width: 354px;
+        border: none;
+        margin-left: -15px;
+        margin-top: 12px;
+    }
+    .boldy {
+        font-weight: bolder;
+        font-family: 'Inter', sans-serif;
+        color: white;
+    }
+    .boldy1 {
+        font-weight: bolder;
+        font-family: 'Inter', sans-serif;
+        color: white;
+        margin-top: 5px;
+        font-size: 18px;
+    }
+    .boldy__arabic {
+        font-weight: bolder;
+        font-family: 'Inter', sans-serif;
+        color: white;
+        float: right;
+        margin-top: -8px;
+    }
+    .trending {
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-top: 10px;
+        margin-left: -15px;
+        color: rgb(89, 89, 97);
+        font-size: 15px;
+        width: 353px;
+    }
+    .trending:hover {
+        background-color: #080808;
+        transition: 0.5s ease;
+    }
+    .tweetss {
+        margin-top: -11px;
+        margin-bottom: 10px;
+        padding: 0px;
+    }
+    .blue2 {
+        color: #3299cc;
+        margin-top: 11px;
+        font-size: 18px;
+    }
+    .gblue {
+        margin-left: 66px;
+    }
+    .shopify_p {
+        margin-left: 56px;
+        width: 575px;
+    }
+    .trending1 {
+        padding-left: 15px;
+        padding-right: 15px;
+        padding-top: 10px;
+        margin-left: -15px;
+        width: 353px;
+        height: 65px;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+    .trending1:hover {
+        text-decoration: underline;
+        color: #3299cc;
+        background-color: #080808;
+        transition: 0.3s ease;
+    }
+    .dot{
+        display: inline-block;
+        color: gray;
+        padding: 5px;
+        font-weight: 100;
+    }
+    .following{
+        display: block;
+        padding: 10px;
+        width: 100px;
+        background: black;
+        backdrop-filter: blur(10px);
+        border: 1.5px solid #2F3336;
+        color: white;
+        text-align: center;
+        transition: background-color, border, content 0.3s ease;
+    }
+    .following::after{
+        content: "Following";
+    }
+    .following:hover::after{
+        color: red;
+        content: "Unfollow";
+        transition: 0.3s ease;
+    }
+    .following:hover{
+        content: "";
+        background-color: rgba(121, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        color: red;
+        border: 1.5px solid rgb(188, 0, 0);
+        transition: 0.3s ease;
+    }
+    .verified{
+        margin-bottom: -5px;
+        color: #209BF0;
+        width: 19px;
+        height: 19px;
+    }
+    .boldnew{
+        font-weight: 700;
+    }
+</style>
